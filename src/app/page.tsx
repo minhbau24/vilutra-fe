@@ -1,65 +1,117 @@
-import Image from "next/image";
+import Link from 'next/link';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
+import { ROUTES, APP_NAME, APP_DESCRIPTION } from '@/lib/utils/constants';
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      {/* Hero Section */}
+      <div className="text-center mb-16">
+        <h1 className="text-5xl font-bold text-gray-900 mb-4">
+          🔍 {APP_NAME}
+        </h1>
+        <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          {APP_DESCRIPTION}
+        </p>
+      </div>
+
+      {/* CTA Cards */}
+      <div className="grid md:grid-cols-2 gap-8 mb-16">
+        {/* Image Search Card */}
+        <Link href={ROUTES.SEARCH}>
+          <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full">
+            <CardHeader>
+              <div className="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                <span className="text-4xl">🖼️</span>
+              </div>
+              <CardTitle>Image Search</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-gray-600 mb-4">
+                Find similar frames using an image or text description
+              </p>
+              <ul className="space-y-2 text-sm text-gray-500">
+                <li>• Upload an image to search</li>
+                <li>• Or describe what you're looking for</li>
+                <li>• Get matching video frames instantly</li>
+              </ul>
+              <div className="mt-6">
+                <span className="text-blue-600 font-medium inline-flex items-center">
+                  Start Search
+                  <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </span>
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
+
+        {/* Video Upload Card */}
+        <Link href={ROUTES.UPLOAD}>
+          <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full">
+            <CardHeader>
+              <div className="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                <span className="text-4xl">🎥</span>
+              </div>
+              <CardTitle>Video Upload</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-gray-600 mb-4">
+                Upload video for frame extraction and embedding generation
+              </p>
+              <ul className="space-y-2 text-sm text-gray-500">
+                <li>• Upload MP4, AVI, or MOV files</li>
+                <li>• Automatic frame extraction</li>
+                <li>• Frames become searchable</li>
+              </ul>
+              <div className="mt-6">
+                <span className="text-green-600 font-medium inline-flex items-center">
+                  Start Upload
+                  <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </span>
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
+      </div>
+
+      {/* Quick Stats */}
+      <div className="grid grid-cols-3 gap-6 mb-16">
+        <Card>
+          <CardContent className="text-center">
+            <div className="text-3xl font-bold text-blue-600 mb-2">1,234</div>
+            <div className="text-sm text-gray-500">Total Jobs</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="text-center">
+            <div className="text-3xl font-bold text-green-600 mb-2">95%</div>
+            <div className="text-sm text-gray-500">Success Rate</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="text-center">
+            <div className="text-3xl font-bold text-purple-600 mb-2">2.5s</div>
+            <div className="text-sm text-gray-500">Avg Processing Time</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* View All Jobs Link */}
+      <div className="text-center">
+        <Link
+          href={ROUTES.JOBS}
+          className="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium"
+        >
+          View All Jobs
+          <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </Link>
+      </div>
     </div>
   );
 }
